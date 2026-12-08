@@ -24,7 +24,18 @@ export default function BookAppointmentPage() {
   const today = new Date().toISOString().slice(0, 10)
   async function submit(event) {
     event.preventDefault()
-    setMessage('Booking service will be connected in Task 2.')
+    setBusy(true)
+    setMessage('')
+    try {
+      const { appointment } = await api('/appointments', {
+        method: 'POST', token, body: { doctorId, date, timeSlot, visitType },
+      })
+      setMessage('Appointment booked: ' + appointment.appointmentNo)
+      setTimeSlot('')
+    } catch (err) {
+      if (err.status === 401) logout()
+      else setMessage(err.message)
+    } finally { setBusy(false) }
   }
   return <main className="page narrow"><span className="eyebrow">Patient portal</span><h1>Book a visit</h1>
     <form className="sheet" onSubmit={submit}>
