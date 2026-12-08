@@ -12,4 +12,11 @@ const schema = new mongoose.Schema({
   status: { type: String, enum: statuses, required: true, default: 'booked' },
 }, { collection: 'Appointment', timestamps: true })
 
+// A cancelled visit releases the slot while its history stays in the collection.
+schema.index({ doctorId: 1, date: 1, timeSlot: 1 }, {
+  name: 'one_active_visit_per_slot', unique: true,
+  partialFilterExpression: { status: { $in: statuses.filter(status => status !== 'cancelled') } },
+})
+schema.index({ patientId: 1, date: -1 })
+
 export default mongoose.model('Appointment', schema)
