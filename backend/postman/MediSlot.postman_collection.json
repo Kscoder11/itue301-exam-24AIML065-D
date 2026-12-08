@@ -421,6 +421,287 @@
           }
         }
       ]
+    },
+    {
+      "name": "Invalidate list 1",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/doctors/{{doctorId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{doctorToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isAvailable\": true\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cache MISS 1",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('X-Cache MISS', () => pm.expect(pm.response.headers.get('X-Cache')).to.eql('MISS'));",
+              "pm.test('Updated availability', () => pm.expect(pm.response.json().doctors.find(d => d._id === pm.variables.get('doctorId')).isAvailable).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cache HIT 1",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('X-Cache HIT', () => pm.expect(pm.response.headers.get('X-Cache')).to.eql('HIT'));",
+              "pm.test('Updated availability', () => pm.expect(pm.response.json().doctors.find(d => d._id === pm.variables.get('doctorId')).isAvailable).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalidate list 2",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/doctors/{{doctorId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{doctorToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isAvailable\": false\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cache MISS 2",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('X-Cache MISS', () => pm.expect(pm.response.headers.get('X-Cache')).to.eql('MISS'));",
+              "pm.test('Updated availability', () => pm.expect(pm.response.json().doctors.find(d => d._id === pm.variables.get('doctorId')).isAvailable).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cache HIT 2",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('X-Cache HIT', () => pm.expect(pm.response.headers.get('X-Cache')).to.eql('HIT'));",
+              "pm.test('Updated availability', () => pm.expect(pm.response.json().doctors.find(d => d._id === pm.variables.get('doctorId')).isAvailable).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalidate list 3",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/doctors/{{doctorId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{doctorToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isAvailable\": true\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cache MISS 3",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('X-Cache MISS', () => pm.expect(pm.response.headers.get('X-Cache')).to.eql('MISS'));",
+              "pm.test('Updated availability', () => pm.expect(pm.response.json().doctors.find(d => d._id === pm.variables.get('doctorId')).isAvailable).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cache HIT 3",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('X-Cache HIT', () => pm.expect(pm.response.headers.get('X-Cache')).to.eql('HIT'));",
+              "pm.test('Updated availability', () => pm.expect(pm.response.json().doctors.find(d => d._id === pm.variables.get('doctorId')).isAvailable).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Duplicate email",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Repeat User\",\n  \"email\": \"{{email}}\",\n  \"password\": \"Demo-patient-2026\",\n  \"phone\": \"9876501234\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+              "pm.test('Duplicate key mapped', () => pm.expect(pm.response.json().message).to.eql('Email already registered.'));"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

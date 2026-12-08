@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { randomUUID } from 'node:crypto'
 import Appointment from '../models/Appointment.js'
 import Doctor from '../models/Doctor.js'
+import appointmentEvents from '../events/appointmentEvents.js'
 import authorize from '../middleware/authorize.js'
 import validateAppointment from '../middleware/validateAppointment.js'
 import { fail, workflow } from '../domain.js'
@@ -24,6 +25,7 @@ router.post('/', authorize('patient'), validateAppointment, async (req, res) => 
     ...req.booking, appointmentNo: 'MS-' + randomUUID(), patientId: req.user.id,
     fee: visitType === 'video' ? Math.round(doctor.consultationFee * 0.8) : doctor.consultationFee,
   })
+  appointmentEvents.emit('appointment-booked', { appointmentNo: appointment.appointmentNo, doctorName: doctor.name, date, timeSlot })
   res.status(201).json({ success: true, appointment })
 })
 
