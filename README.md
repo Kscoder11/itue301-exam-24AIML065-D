@@ -2,7 +2,7 @@
 
 A clinic appointment system for the ITUE301 Set B practical, roll number **24AIML065**, batch **D**. Patients book and track visits, doctors advance their own patient queue, and MongoDB enforces one active appointment per doctor and slot.
 
-[Practical report (PDF)](./24AIML065_SetB_Report.pdf) · [Original screenshots](./screenshots/) · [Postman collection](./backend/postman/MediSlot.postman_collection.json)
+[Task-wise practical report (PDF)](./24AIML065_SetB_Report.pdf) · [Editable Word report](./24AIML065_SetB_Report.docx) · [Original screenshots](./screenshots/) · [Postman collection](./backend/postman/MediSlot.postman_collection.json)
 
 ## Run locally
 
